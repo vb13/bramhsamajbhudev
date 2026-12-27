@@ -41,11 +41,9 @@ function small(){const k=Math.min(1,1600/Math.max(p.width,p.height)),t=document.
  t.width=p.width*k;t.height=p.height*k;t.getContext('2d').drawImage(p,0,0,t.width,t.height);return jpg(t,'brahmdeep-photo.jpg')}
 function save(){const a=document.createElement('a');a.href=c.toDataURL('image/jpeg',.92);a.download='brahmdeep-poster.jpg';a.click()}
 $('d').onclick=save;
-function manual(text){save();
- const l=document.createElement('a');l.href='https://wa.me/918849980635?text='+encodeURIComponent(text);
- l.target='_blank';l.rel='noopener';l.textContent='અહીં દબાવી WhatsApp ચેટ ખોલો';l.className='b g';
- $('m').textContent='ચેટ ખોલીને ડાઉનલોડ થયેલું પોસ્ટર અને તમારો ફોટો જોડીને મોકલો. ડાઉનલોડ ન થાય તો આ લિંક Chrome અથવા Safari માં ખોલો.';
- $('m').appendChild(l)}
-$('w').onclick=()=>{const text='બ્રહ્મદીપ - '+$('n').value.trim();manual(text);
- setTimeout(()=>location.href='https://wa.me/918849980635?text='+encodeURIComponent(text),1000)};
+$('w').onclick=()=>{const url='https://wa.me/918849980635?text='+encodeURIComponent('જય પરશુરામ! બ્રહ્મદીપ ફોટો - '+$('n').value.trim());
+ save();
+ $('m').textContent='પોસ્ટર ડાઉનલોડ થઈ ગયું છે, હવે ખુલેલી WhatsApp ચેટમાં અટેચ કરીને મોકલી દો.';
+ const l=document.createElement('a');l.href=url;l.className='b g';l.textContent='ચેટ ન ખૂલે તો અહીં દબાવો';$('m').appendChild(l);
+ setTimeout(()=>location.href=url,1000)};
 </script></body></html>
